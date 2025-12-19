@@ -1,0 +1,8 @@
+{
+  "pages": [
+      "login",
+      "register",
+      "logout",
+      "forgot-password"
+    ]
+}

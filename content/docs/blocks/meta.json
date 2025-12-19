@@ -1,0 +1,11 @@
+{
+  "title": "Blocks",
+  "root": true,
+  "icon": "Box",
+  "pages": [
+      "---Introduction---",
+      "index",
+      "---Blocks---",
+      "...(blocks)"
+    ]
+}
