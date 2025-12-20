@@ -2,6 +2,7 @@ import { BriefcaseIcon } from 'lucide-react';
 import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
+import Image from 'next/image'
 
 export default function Layout({ children }: LayoutProps<'/docs'>) {
   const base = baseOptions();
@@ -52,23 +53,25 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
       nav={{
         ...base.nav,
         title: (
-          <>
-            <div className="flex items-center gap-2">
-              <img
-                src="/logo-dark.svg"
-                alt="BTTR Blocks Logo"
-                className="w-6 h-6 dark:hidden"
-              />
-              <img
-                src="/logo-light.svg"
-                alt="BTTR Blocks Logo"
-                className="w-6 h-6 hidden dark:block"
-              />
-              <span className="font-medium in-[.uwu]:hidden max-md:hidden">
-                BTTR Blocks
-              </span>
-            </div>
-          </>
+          <div className="flex items-center gap-2">
+            <Image
+              src="/images/bttr-black.svg"
+              alt="BTTR"
+              width={100}
+              height={100}
+              className="block dark:hidden max-h-4 w-auto"
+            />
+            <Image
+              src="/images/bttr-white.svg"
+              alt="BTTR"
+              width={100}
+              height={100}
+              className="hidden dark:block max-h-4 w-auto"
+            />
+            <span className="font-medium in-[.uwu]:hidden max-md:hidden">
+              BTTR Blocks
+            </span>
+          </div>
         ),
       }}
     >
