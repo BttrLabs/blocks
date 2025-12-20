@@ -62,7 +62,6 @@ export default function LoginForm({
       <Card>
         <CardHeader>
           <CardTitle>Login</CardTitle>
-          <CardDescription>Enter your email to access your account.</CardDescription>
         </CardHeader>
         <CardContent>
           <form>
