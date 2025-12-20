@@ -3,9 +3,11 @@ title: Login Page
 description: The <LoginForm /> offers a simple and intuitive interface for users to securely log in to their accounts.
 ---
 
+<ComponentPreview name="LoginForm" type="block" />
+
 ## Installation
 
-Copy and paste the following code into your project.
+Copy and paste the following code into your project. 
 
 ```tsx tab="Source Code" title="login-form.tsx" lineNumbers
 "use client";
@@ -23,7 +25,6 @@ import { useForm } from "@tanstack/react-form"
 
 import { authClient } from "@/lib/auth/client";
 
-
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -40,6 +41,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { LoaderButton } from "@/components/loader-button"
 
 const formSchema = z.object({
   email: z
@@ -200,45 +202,41 @@ export function LoginForm({
                 }}
               />
               <Field>
-                <Button 
+                <LoaderButton
                   type="submit"
+                  isLoading={isEmailLoading}
+                  loadingText="Signing in..."
+                  onClick={async () => handleSignIn("email")}
                   disabled={isEmailLoading || isGoogleLoading || isGithubLoading} 
                 >
                   Login
-                  {isEmailLoading ? "Loading..." : "Login"}
-                </Button>
-                <Button 
-                  variant="outline" 
+                </LoaderButton>
+                
+                <LoaderButton
                   type="button"
+                  variant="outline"
+                  isLoading={isGoogleLoading}
+                  loadingText="Signing in with Google..."
+                  onClick={async () => handleSignIn("google")}
                   disabled={isEmailLoading || isGoogleLoading || isGithubLoading} 
-                  onClick={async () => handleSocialSignIn("google")}
                 >
-                  {isGoogleLoading ? (
-                    "Loading..."
-                  ) : (
-                    <>
-                      <FaGoogle />
-                      <span className="sr-only">Login with Google</span>
-                    </>
-                  )}
-                </Button>
-                <Button 
-                  variant="outline" 
+                  <FaGoogle />
+                  <span>Login with Google</span>
+                </LoaderButton>
+                
+                <LoaderButton
                   type="button"
+                  variant="outline"
+                  isLoading={isGithubLoading}
+                  loadingText="Signing in with Github..."
+                  onClick={async () => handleSignIn("github")}
                   disabled={isEmailLoading || isGoogleLoading || isGithubLoading} 
-                  onClick={async () => handleSocialSignIn("github")}
                 >
-                  {isGithubLoading ? (
-                    "Loading..."
-                  ) : (
-                    <>
-                      <FaGithub />
-                      <span className="sr-only">Login with Github</span>
-                    </>
-                  )}
-                </Button>
+                  <FaGithub />
+                  <span>Login with Github</span>
+                </LoaderButton>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account? <a href="/sign-up">Sign up</a>
+                  Don&apos;t have an account? <a href="">Sign up</a>
                 </FieldDescription>
               </Field>
             </FieldGroup>
