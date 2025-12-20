@@ -12,10 +12,13 @@ export async function GET(
   const page = source.getPage(slug.slice(0, -1));
   if (!page) notFound();
 
-  return new ImageResponse(<img src="/og-image.png" alt="BTTR Blocks" />, {
-    width: 1200,
-    height: 630,
-  });
+  return new ImageResponse(
+    <img src="https://blocks.bttr.sh/og-image.png" alt="BTTR Blocks" />,
+    {
+      width: 1200,
+      height: 630,
+    },
+  );
 }
 
 export function generateStaticParams() {
