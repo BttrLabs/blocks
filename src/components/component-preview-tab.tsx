@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-
 import { cn } from "@/lib/utils"
 
 export function ComponentPreviewTabs({
@@ -27,8 +26,9 @@ export function ComponentPreviewTabs({
         <div
           data-align={align}
           className={cn(
-            "preview flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start",
-            chromeLessOnMobile ? "sm:p-10" : "h-115 p-10"
+            "preview flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start p-10 h-auto overflow-visible relative",
+            chromeLessOnMobile ? "sm:p-10" : "p-10",
+            "pointer-events-auto" // ensure children can interact
           )}
         >
           {component}
