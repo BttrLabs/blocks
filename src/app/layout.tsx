@@ -2,6 +2,7 @@ import { Provider } from "./provider";
 import "./global.css";
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
+import { Databuddy } from '@databuddy/sdk/react';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,6 +39,16 @@ export default function Layout({ children }: LayoutProps<"/">) {
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <Provider>{children}</Provider>
+        <Databuddy
+          clientId="494fc633-d7f5-4764-968a-9982f1d1ccdd"
+          trackHashChanges={true}
+          trackAttributes={true}
+          trackOutgoingLinks={true}
+          trackInteractions={true}
+          trackScrollDepth={true}
+          trackWebVitals={true}
+          trackErrors={true}
+        />
       </body>
     </html>
   );
