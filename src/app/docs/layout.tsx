@@ -1,3 +1,4 @@
+import { BriefcaseIcon } from 'lucide-react';
 import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
@@ -13,6 +14,15 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
       githubUrl={"https://github.com/BttrLabs/blocks"}
       themeSwitch={{ mode: "light-dark-system" }}
       tabMode={"auto"}
+      links={[
+        {
+          icon: <BriefcaseIcon />,
+          text: 'Work With Us',
+          url: 'https://bttr.sh',
+          // secondary items will be displayed differently on navbar
+          secondary: false,
+        },
+      ]}
       sidebar={{
         tabs: {
           transform(option, node) {
