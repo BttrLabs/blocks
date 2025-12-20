@@ -10,6 +10,9 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
     <DocsLayout 
       {...base}
       tree={source.pageTree} 
+      githubUrl={"https://github.com/BttrLabs/blocks"}
+      themeSwitch={{ mode: "light-dark-system" }}
+      tabMode={"auto"}
       sidebar={{
         tabs: {
           transform(option, node) {
