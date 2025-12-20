@@ -3,7 +3,9 @@
   "pages": [
       "---Introduction---",
       "index",
-      "---Blocks---",
-      "...(blocks)"
+      "---UI Blocks---",
+      "...(blocks)",
+      "---Backends---",
+      "...(backends)"
     ]
 }

@@ -20,8 +20,7 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
           icon: <BriefcaseIcon />,
           text: 'Work With Us',
           url: 'https://bttr.sh',
-          // secondary items will be displayed differently on navbar
-          secondary: false,
+          secondary: true,
         },
       ]}
       sidebar={{
