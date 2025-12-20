@@ -49,8 +49,10 @@ export default function UserDropdown() {
           <Button variant="ghost" className="w-full justify-start text-sm hover:bg-accent focus:bg-accent px-2">
             Settings
           </Button>
-  
-          <Separator className="my-1" />
+          
+          <div className="px-1">
+            <Separator className="my-1" />
+          </div>
   
           <Button variant="ghost" className="w-full justify-start text-sm hover:bg-accent focus:bg-accent px-2">
             Support
@@ -58,8 +60,10 @@ export default function UserDropdown() {
           <Button variant="ghost" className="w-full justify-start text-sm px-2" disabled>
             API
           </Button>
-  
-          <Separator className="my-1" />
+          
+          <div className="px-1">
+            <Separator className="my-1" />
+          </div>
   
           <Button variant="ghost" className="w-full justify-start text-sm hover:bg-accent focus:bg-accent px-2" onClick={handleSignOut}>
             Log out
