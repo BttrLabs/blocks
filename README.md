@@ -1,5 +1,7 @@
 # BTTR Blocks
 
+This project was built by [@jannisarndt](https://github.com/jannisarndt)
+
 **BTTR Blocks** is a collection of reusable code blocks and a framework for building scalable projects without rewriting boilerplate. It helps you launch SaaS projects and startups faster by providing ready-to-use, fully editable, and shareable components.
 
 Visit our website: https://blocks.bttr.sh
